@@ -1,0 +1,37 @@
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    container_name: my-n8n
+    restart: "no"
+    ports:
+      - "5555:5678"
+    environment:
+      - N8N_COMMUNITY_PACKAGES_ALLOW_TOOL_USAGE=TRUE
+      - N8N_EDITOR_BASE_URL=https://a5ca94be6041.ngrok-free.app
+      - WEBHOOK_URL=https://a5ca94be6041.ngrok-free.app
+      - N8N_DEFAULT_BINARY_DATA_MODE=filesystem
+      - PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+      - NODE_VERSION=20.19.0
+      - YARN_VERSION=1.22.22
+      - NODE_ICU_DATA=/usr/local/lib/node_modules/full-icu
+      - N8N_VERSION=1.91.2
+      - NODE_ENV=production
+      - N8N_RELEASE_TYPE=stable
+      - SHELL=/bin/sh
+    user: "1000:1000"
+    working_dir: /home/node
+    
+    volumes:
+      - .:/home/node/.n8n
+    networks:
+      - appnet
+    labels:
+      org.opencontainers.image.description: "Workflow Automation Tool"
+      org.opencontainers.image.source: "https://github.com/n8n-io/n8n"
+      org.opencontainers.image.title: "n8n"
+      org.opencontainers.image.url: "https://n8n.io"
+      org.opencontainers.image.version: "1.91.2"
+
+networks:
+  appnet:
+    driver: bridge

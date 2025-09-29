@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+scikit-learn==1.6.1
+pandas
+numpy
+rapidfuzz
+joblib==1.5.2
+matplotlib
+jinja2
+python-multipart

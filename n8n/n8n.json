@@ -1,0 +1,285 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "seconds",
+              "secondsInterval": 10
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -16,
+        -32
+      ],
+      "id": "0369f442-445c-4b44-b8cb-0f73d4930dd0",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "8155e7ca-8f75-4d8c-9348-4539fef0c795",
+              "leftValue": "={{ Number($json['Second']) % 20 }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {
+          "ignoreCase": false
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        288,
+        -32
+      ],
+      "id": "0bd4c342-c842-4fc8-991a-0e1bd476a6d3",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://forecast-api:8001/train",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        736,
+        -160
+      ],
+      "id": "57997015-84c1-42ab-96dc-8a2d84c2f212",
+      "name": "Train"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://forecast-api:8001/predict",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        736,
+        176
+      ],
+      "id": "e5ae14ec-8784-437c-8ea1-6179ed40c3b8",
+      "name": "Predict"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.line.me/v2/bot/message/push",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer bYJ2HiiSC3xptzDshbJfuVMb1rmG8vdvjVj+fcg1cMCD/uK8l6wo0YVkcbHLUP1XYQpohqMSADhSgmihDq0Dk/jjKPE0xyEhXonuGhqrxW2SE67RtVz9UKhZ9sv3qTzqWjqgrOKUngQNqhUOjpPjCgdB04t89/1O/w1cDnyilFU="
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"to\": \"U19d91f5784865cd512fa9a2b91048579\",\n  \"messages\":[\n    {\n      \"type\":\"text\",\n      \"text\":\"✅ ผลลัพธ์ในการทำนายยอดขาย 7 วันล่วงหน้าของท่าน ดูได้ใน Google sheet: https://docs.google.com/spreadsheets/d/1ITtqJIhQiWuj_SFwaazwbnRvNzs5T1X69OyC01DfRH0/edit?gid=1088374950#gid=1088374950\"\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1456,
+        464
+      ],
+      "id": "cca9485e-1950-4220-a2eb-31e3b152cfd0",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        448
+      ],
+      "id": "a8517f00-4445-4d84-9d4c-3c2ade11d013",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1ITtqJIhQiWuj_SFwaazwbnRvNzs5T1X69OyC01DfRH0",
+          "mode": "list",
+          "cachedResultName": "ผลการทำนายยอดขาย",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ITtqJIhQiWuj_SFwaazwbnRvNzs5T1X69OyC01DfRH0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1088374950,
+          "mode": "list",
+          "cachedResultName": "วันที่ 27 September 2025 ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ITtqJIhQiWuj_SFwaazwbnRvNzs5T1X69OyC01DfRH0/edit#gid=1088374950"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "product_id",
+              "displayName": "product_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "week_start",
+              "displayName": "week_start",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "week_end",
+              "displayName": "week_end",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "predict_at",
+              "displayName": "predict_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "predicted_order",
+              "displayName": "predicted_order",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1168,
+        176
+      ],
+      "id": "6140bc25-9b2b-494f-b59e-9d2844037fb4",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "7pe8RjYIj84z3n89",
+          "name": "Unnamed credential"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Train",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Predict",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Predict": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f757af175824e41aeef53782d464edbd1b2d4ddbc60c6c7f7ef62f93037c7099"
+  }
+}

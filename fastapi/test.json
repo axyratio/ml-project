@@ -1,0 +1,135 @@
+[
+  {
+    "product_id": "20in Monitor",
+    "week_start": "2019-11-11T00:00:00",
+    "week_end": "2019-11-17T00:00:00",
+    "predict_at": "2019-11-18T00:00:00",
+    "predicted_order": 90.3792215151132
+  },
+  {
+    "product_id": "27in 4K Gaming Monitor",
+    "week_start": "2019-11-11T00:00:00",
+    "week_end": "2019-11-17T00:00:00",
+    "predict_at": "2019-11-18T00:00:00",
+    "predicted_order": 143.59881060075696
+  },
+  {
+    "product_id": "27in FHD Monitor",
+    "week_start": "2019-11-11T00:00:00",
+    "week_end": "2019-11-17T00:00:00",
+    "predict_at": "2019-11-18T00:00:00",
+    "predicted_order": 189.56103415734248
+  },
+  {
+    "product_id": "34in Ultrawide Monitor",
+    "week_start": "2019-11-11T00:00:00",
+    "week_end": "2019-11-17T00:00:00",
+    "predict_at": "2019-11-18T00:00:00",
+    "predicted_order": 128.5684810919341
+  },
+  {
+    "product_id": "AA Batteries (4-pack)",
+    "week_start": "2019-11-11T00:00:00",
+    "week_end": "2019-11-17T00:00:00",
+    "predict_at": "2019-11-18T00:00:00",
+    "predicted_order": 635.7699709332858
+  },
+  {
+    "product_id": "AAA Batteries (4-pack)",
+    "week_start": "2019-11-11T00:00:00",
+    "week_end": "2019-11-17T00:00:00",
+    "predict_at": "2019-11-18T00:00:00",
+    "predicted_order": 717.0590158502441
+  },
+  {
+    "product_id": "Apple Airpods Headphones",
+    "week_start": "2019-11-11T00:00:00",
+    "week_end": "2019-11-17T00:00:00",
+    "predict_at": "2019-11-18T00:00:00",
+    "predicted_order": 320.0235139712139
+  },
+  {
+    "product_id": "Bose SoundSport Headphones",
+    "week_start": "2019-11-11T00:00:00",
+    "week_end": "2019-11-17T00:00:00",
+    "predict_at": "2019-11-18T00:00:00",
+    "predicted_order": 293.6973853272886
+  },
+  {
+    "product_id": "Flatscreen TV",
+    "week_start": "2019-11-11T00:00:00",
+    "week_end": "2019-11-17T00:00:00",
+    "predict_at": "2019-11-18T00:00:00",
+    "predicted_order": 116.07836305614933
+  },
+  {
+    "product_id": "Google Phone",
+    "week_start": "2019-11-11T00:00:00",
+    "week_end": "2019-11-17T00:00:00",
+    "predict_at": "2019-11-18T00:00:00",
+    "predicted_order": 111.70412760357237
+  },
+  {
+    "product_id": "LG Dryer",
+    "week_start": "2019-11-11T00:00:00",
+    "week_end": "2019-11-17T00:00:00",
+    "predict_at": "2019-11-18T00:00:00",
+    "predicted_order": 9.069248164713123
+  },
+  {
+    "product_id": "LG Washing Machine",
+    "week_start": "2019-11-11T00:00:00",
+    "week_end": "2019-11-17T00:00:00",
+    "predict_at": "2019-11-18T00:00:00",
+    "predicted_order": 11.946680210734968
+  },
+  {
+    "product_id": "Lightning Charging Cable",
+    "week_start": "2019-11-11T00:00:00",
+    "week_end": "2019-11-17T00:00:00",
+    "predict_at": "2019-11-18T00:00:00",
+    "predicted_order": 456.58712556746394
+  },
+  {
+    "product_id": "Macbook Pro Laptop",
+    "week_start": "2019-11-11T00:00:00",
+    "week_end": "2019-11-17T00:00:00",
+    "predict_at": "2019-11-18T00:00:00",
+    "predicted_order": 111.60387428802184
+  },
+  {
+    "product_id": "ThinkPad Laptop",
+    "week_start": "2019-11-11T00:00:00",
+    "week_end": "2019-11-17T00:00:00",
+    "predict_at": "2019-11-18T00:00:00",
+    "predicted_order": 95.08818544685415
+  },
+  {
+    "product_id": "USB-C Charging Cable",
+    "week_start": "2019-11-11T00:00:00",
+    "week_end": "2019-11-17T00:00:00",
+    "predict_at": "2019-11-18T00:00:00",
+    "predicted_order": 481.3073595650529
+  },
+  {
+    "product_id": "Vareebadd Phone",
+    "week_start": "2019-11-11T00:00:00",
+    "week_end": "2019-11-17T00:00:00",
+    "predict_at": "2019-11-18T00:00:00",
+    "predicted_order": 53.636268827272175
+  },
+  {
+    "product_id": "Wired Headphones",
+    "week_start": "2019-11-11T00:00:00",
+    "week_end": "2019-11-17T00:00:00",
+    "predict_at": "2019-11-18T00:00:00",
+    "predicted_order": 500.42413318956113
+  },
+  {
+    "product_id": "iPhone",
+    "week_start": "2019-11-11T00:00:00",
+    "week_end": "2019-11-17T00:00:00",
+    "predict_at": "2019-11-18T00:00:00",
+    "predicted_order": 132.65460788414433
+  }
+]

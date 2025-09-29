@@ -1,0 +1,59 @@
+version: "3.9"
+# ไม่ได้ใช้
+services:
+  fastapi:
+    build: ./fastapi
+    container_name: forecast-api
+    restart: always
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./fastapi:/app
+    working_dir: /app/src
+    command: uvicorn api:app --host 0.0.0.0 --port 8001 --reload
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "-", "http://localhost:8001/predict"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - appnet
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    container_name: my-n8n
+    restart: "no"
+    ports:
+      - "5555:5678"
+    environment:
+      - N8N_COMMUNITY_PACKAGES_ALLOW_TOOL_USAGE=TRUE
+      - N8N_EDITOR_BASE_URL=${N8N_TUNNEL_URL}
+      - WEBHOOK_URL=${N8N_TUNNEL_URL}
+      - N8N_DEFAULT_BINARY_DATA_MODE=filesystem
+      - NODE_ENV=production
+    user: "1000:1000"
+    working_dir: /home/node
+    volumes:
+      - ./n8n:/home/node/.n8n
+    networks:
+      - appnet
+
+  ngrok:
+    image: wernight/ngrok
+    container_name: ngrok
+    restart: unless-stopped
+    environment:
+      - NGROK_AUTHTOKEN=${NGROK_AUTHTOKEN}
+    command: >
+      http --region ap
+      fastapi:8001
+      n8n:5678
+    depends_on:
+      - fastapi
+      - n8n
+    networks:
+      - appnet
+
+networks:
+  appnet:
+    driver: bridge
